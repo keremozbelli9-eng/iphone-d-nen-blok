@@ -1598,6 +1598,8 @@ function openMenu(){
   {const D=data.daily,t=dayKey(),done=D.last===t,alive=D.last===dayKey(-1);$('dailySub').textContent=done?`Bugün tamam · ${D.streak} gün seri · skor ${D.day===t?D.best:0}`:alive&&D.streak?`${D.streak} gün seri, bugün oynayıp sürdür!`:'Herkese aynı tahta, 30 hamle'}
   $('menu').classList.remove('hide');
 }
+// TEST HİLESİ (Kerem'in testi için) — YAYINDAN ÖNCE KALDIR: haritada üstteki yıldız sayısına 5 kez hızlı dokun, tüm bölümler açılır.
+let tcN=0,tcT=0;document.addEventListener('click',e=>{if(!e.target.closest('.mapTop div'))return;const n=Date.now();tcN=n-tcT<1500?tcN+1:1;tcT=n;if(tcN>=5){tcN=0;data.lv.u=LEVELS.length;save();openMap();lvBanner('TEST HİLESİ','Tüm 100 bölüm açıldı.')}});
 let mapPos=null;
 function openMap(){
   if(!over&&!busy)snapSave();over=true;tmOn=false;paused=false;hideAll();$('map').classList.remove('hide');
