@@ -1666,7 +1666,6 @@ function openMenu(){
   const done=Object.keys(data.lv.s).length,stars=Object.values(data.lv.s).reduce((a,b)=>a+b,0);
   $('menuCoins').textContent=data.coins;
   $('advSub').textContent=done?`${done} / ${LEVELS.length} bölüm · ${stars} yıldız`:`${LEVELS.length} bölüm, her biri farklı kural`;
-  $('timedSub').textContent=data.bestT?`Rekor: ${data.bestT}`:'Patlatmazsan süre biter';
   $('endSub').textContent=best?`Rekor: ${best}`:'Olaylar, ödüller, rekor';
   {const D=data.daily,t=dayKey(),done=D.last===t,alive=D.last===dayKey(-1);$('dailySub').textContent=(D.streak&&(done||alive))?`${D.streak} gün seri · rekor ${data.pzScore||0}`:'Hep patlat, bitmeyen yapboz'}
   $('menu').classList.remove('hide');
