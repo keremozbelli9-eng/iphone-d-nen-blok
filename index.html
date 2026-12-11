@@ -364,6 +364,25 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 #menu .back{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:13px}
 #menu details summary{color:rgba(255,255,255,.6);font-size:14px}
 #menu .foot{display:none}
+#home>.hbg,#menu>.hbg{display:none}
+#home,#menu{background:radial-gradient(80% 45% at 20% 8%,rgba(46,190,140,.22),transparent 70%),radial-gradient(70% 40% at 85% 18%,rgba(70,110,230,.22),transparent 70%),radial-gradient(120% 60% at 50% 0%,#0e2236 0%,#081322 60%,#050b15 100%)!important}
+#home::before,#menu::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 12% 14%,#fff8,transparent),radial-gradient(1px 1px at 32% 8%,#fff6,transparent),radial-gradient(1.4px 1.4px at 58% 18%,#fffa,transparent),radial-gradient(1px 1px at 76% 6%,#fff6,transparent),radial-gradient(1px 1px at 88% 26%,#fff7,transparent),radial-gradient(1.2px 1.2px at 6% 34%,#fff5,transparent),radial-gradient(1px 1px at 46% 30%,#fff5,transparent),radial-gradient(1px 1px at 68% 36%,#fff4,transparent)}
+.nbg{position:fixed!important;left:0;right:0;bottom:0;height:42vh;z-index:0!important;pointer-events:none;opacity:.95}.nbg svg{width:100%;height:100%;display:block}
+#home .halo{display:none}
+#home .appicon.big{width:148px;animation:none;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 20px 50px rgba(0,0,0,.55),0 0 80px rgba(80,200,150,.25);border-radius:34px}
+#home .feat h2{font-size:38px;letter-spacing:.01em;margin-top:22px;background:linear-gradient(180deg,#fff,#cfdbe8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+#home .feat p{color:rgba(255,255,255,.62);font-size:15px;max-width:300px}
+#home .feat button[data-act=menu]{min-width:230px;padding:15px 30px;font-size:20px;font-weight:600;letter-spacing:.08em;border-radius:16px;background:linear-gradient(180deg,#ffd98a,#e7a63a);color:#2a1800;box-shadow:0 0 0 1px rgba(255,235,180,.6) inset,0 10px 30px rgba(231,166,58,.35),0 2px 0 rgba(255,255,255,.5) inset;animation:none;text-shadow:none}
+#home .hach{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 20px;font-size:15px;font-weight:500;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:rgba(255,255,255,.88)}
+#home .hach svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#home .about{background:linear-gradient(180deg,rgba(10,18,34,.78),rgba(6,12,24,.85));box-shadow:0 0 0 1px rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.5);border-radius:20px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#home .about h3{font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.5);font-weight:500}
+#home .ft i.li{background:rgba(255,255,255,.06)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);display:grid;place-items:center}
+#home .ft i.li svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#home .ft i.a{color:#7be3a0}#home .ft i.d{color:#8fe0ff}#home .ft i.e{color:#ffd36b}#home .ft i.s{color:#c9a2ff}
+#home .hhead b{text-shadow:none}#home .hhead span{color:rgba(255,255,255,.5)}
+#home .foot{opacity:.4}
+
 
 .feat{position:relative}
 .halo{position:absolute;left:50%;top:84px;width:0;height:0;pointer-events:none}
@@ -413,28 +432,28 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
   <svg class="orn" id="orn" viewBox="0 0 180 12" aria-hidden="true"></svg>
   <div class="ld"><i></i></div>
 </div>
-<div class="ov hide" id="home">
+<div class="ov hide" id="home"><div class="nbg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="nbm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24506a"/><stop offset="1" stop-color="#0e2132"/></linearGradient><linearGradient id="nbm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a4e"/><stop offset="1" stop-color="#08131f"/></linearGradient></defs><path d="M0 210 L40 170 L70 188 L120 120 L150 150 L175 132 L220 85 L262 140 L290 122 L330 160 L370 128 L400 150 V300 H0Z" fill="url(#nbm1)"/><path d="M220 85 L236 106 L226 104 L220 112 L212 103 L204 106Z" fill="#e8f2ff" opacity=".55"/><path d="M120 120 L132 136 L124 134 L118 140 L112 134Z" fill="#e8f2ff" opacity=".4"/><path d="M0 250 L60 205 L105 232 L160 190 L215 228 L265 196 L320 236 L365 210 L400 228 V300 H0Z" fill="url(#nbm2)"/></svg></div>
   <div class="hhead"><svg viewBox="0 0 120 120" id="logoHome" class="logo"></svg><div><b>Apsuva</b><span>GAMING</span></div></div>
   <div class="feat">
     <div class="appicon big"><div class="mg"><i style="background:#ff5d6c"></i><i style="background:#ffd93d"></i><i style="background:#36c9f5"></i><i style="background:#4fd17a"></i><i style="background:#b46bff"></i><i style="background:#ff9f3d"></i><i style="background:#5b7cff"></i><i style="background:#ff7ac8"></i><i style="background:#ffd93d"></i></div><span class="ar">↻</span></div>
     <h2>Dönen Blok</h2>
     <p>Blokları yerleştir, satırları patlat. Tahta döndükçe her şey değişir.</p>
     <button data-act="menu">Oyna</button>
-    <button class="sec" data-act="ach" style="font-size:17px;padding:10px 22px;margin-top:14px">★ Başarımlar <span id="homeAch" style="color:#ffd36b"></span></button>
+    <button class="sec hach" data-act="ach"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Başarımlar <span id="homeAch" style="color:#ffd36b"></span></button>
   </div>
   <div class="about">
     <h3>Oyun hakkında</h3>
     <div class="fts">
-      <div class="ft"><i style="background:#4fd17a">★</i><div><b>Macera</b>100 bölüm, 10 bölge, Apsuva Tılsımı</div></div>
-      <div class="ft"><i style="background:#36c9f5">▦</i><div><b>Yapboz</b>1000 seviye, herkese aynı yapbozlar</div></div>
-      <div class="ft"><i style="background:#ffc23d">↻</i><div><b>Sonsuz</b>Dönen tahta, depremler, ödüller</div></div>
-      <div class="ft"><i style="background:#b46bff">◆</i><div><b>13 görünüm</b>Her biri kendi teması, efekti, sesi ve müziğiyle</div></div>
+      <div class="ft"><i class="li a"><svg viewBox="0 0 24 24"><path d="M3 20l6-11 4 6 3-4 5 9z"/></svg></i><div><b>Macera</b>100 bölüm, 10 bölge, Apsuva Tılsımı</div></div>
+      <div class="ft"><i class="li d"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/></svg></i><div><b>Yapboz</b>1000 seviye, herkese aynı yapbozlar</div></div>
+      <div class="ft"><i class="li e"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7M5 4v5h5"/></svg></i><div><b>Sonsuz</b>Dönen tahta, depremler, ödüller</div></div>
+      <div class="ft"><i class="li s"><svg viewBox="0 0 24 24"><path d="M12 3l8 9-8 9-8-9z"/></svg></i><div><b>13 görünüm</b>Her biri kendi teması, efekti, sesi ve müziğiyle</div></div>
     </div>
     <div class="mine" id="homeStats"></div>
   </div>
   <div class="foot">© 2026 Apsuva Gaming</div>
 </div>
-<div class="ov hide" id="menu">
+<div class="ov hide" id="menu"><div class="nbg"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="nbm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24506a"/><stop offset="1" stop-color="#0e2132"/></linearGradient><linearGradient id="nbm2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#173a4e"/><stop offset="1" stop-color="#08131f"/></linearGradient></defs><path d="M0 210 L40 170 L70 188 L120 120 L150 150 L175 132 L220 85 L262 140 L290 122 L330 160 L370 128 L400 150 V300 H0Z" fill="url(#nbm1)"/><path d="M220 85 L236 106 L226 104 L220 112 L212 103 L204 106Z" fill="#e8f2ff" opacity=".55"/><path d="M120 120 L132 136 L124 134 L118 140 L112 134Z" fill="#e8f2ff" opacity=".4"/><path d="M0 250 L60 205 L105 232 L160 190 L215 228 L265 196 L320 236 L365 210 L400 228 V300 H0Z" fill="url(#nbm2)"/></svg></div>
   <div class="card" style="position:relative">
     <button class="sec back" data-act="home">‹ Ana sayfa</button>
     <div class="mbrow">APSUVA GAMING</div><h1 style="margin-top:6px">Dönen <span>Blok</span></h1>
@@ -444,7 +463,7 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
       <button class="mode" data-act="endless"><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 5a7 7 0 1 1-6.6 4.7M5 4v5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Sonsuz</b><small id="endSub">Olaylar, ödüller, rekor</small></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
       <button class="mode" data-act="daily"><span class="mi"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="currentColor"/></svg></span><span><b>Yapboz</b><small id="dailySub">1000 seviye, hep patlat</small></span><span class="chev"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></button>
     </div>
-    <div class="mrow"><button class="sec" data-act="shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Bloklar</button><button class="sec" data-act="ach"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Başarımlar</button><button class="sec" data-act="set"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>Ayarlar</button></div>
+    <div class="mrow"><button class="sec" data-act="shop"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>Bloklar</button><button class="sec" data-act="ach"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Başarımlar</button><button class="sec" data-act="set"><svg viewBox="0 0 24 24"><path d="M10.3 3.2h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.6l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.6L4.2 8.6l1.7-2.9 2.3.8 1.6-.9z"/><circle cx="12" cy="12" r="2.8"/></svg>Ayarlar</button></div>
     <details><summary>Nasıl oynanır?</summary>
       <p>Parçaları tahtaya sürükle; dolan satır ve sütunlar patlar. Üst üste patlatırsan kombo büyür. Tahta dönünce bloklar düşer ve yeni satır tamamlarsa zincir patlaması olur. Tepsideki bir parçaya dokunursan 90° döner; döndürme hakkın sınırlı, her yeni seviyede bir hak daha kazanırsın.</p>
       <p style="margin-top:12px"><b>Özel taşlar</b> (parçaların içinde gelir, satırı patlayınca çalışır):</p>
