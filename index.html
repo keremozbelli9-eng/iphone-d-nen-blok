@@ -1122,11 +1122,21 @@ function pzStart(){const[h,ps]=PZD[rnd(PZD.length)].split(':'),k=rnd(4);
   EZ.pz=ps.split(',').map(t=>{const r=+t[0],c=+t[1],ab=[];for(let j=2;j<t.length;j+=2)ab.push(rot(r+ +t[j],c+ +t[j+1]));
     const my=Math.min(...ab.map(v=>v[0])),mx=Math.min(...ab.map(v=>v[1]));return{cs:ab.map(([y,x])=>[y-my,x-mx]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]),r:my,c:mx}});
   until=Math.max(until,EZ.pz.length+1)}
-async function pzNext(){const n=EZ.pn||1;EZ.pn=n+1;data.pzAt=Math.max(data.pzAt||1,n+1);hold=null;data.pzBest=Math.max(data.pzBest||0,n-(EZ.p0||1)+1);
-  const bon=100+n*50;addScore(bon);floatText(`YAPBOZ ${n} TAMAM!`,'#ffc23d',`+${bon} · sıradaki yapboz geliyor`);sfx.level();
+async function pzNext(fresh){const n=EZ.pn||1;EZ.pn=n+1;data.pzAt=Math.max(data.pzAt||1,n+1);hold=null;data.pzBest=Math.max(data.pzBest||0,n-(EZ.p0||1)+1);
+  if(fresh)floatText('Yeni yapboz!','#36c9f5','tahta tıkandı, yenisi geldi');else{const bon=100+n*50;addScore(bon);floatText(`YAPBOZ ${n} TAMAM!`,'#ffc23d',`+${bon} · sıradaki yapboz geliyor`);sfx.level()}
   for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]){const p=center(r*N+c);burst(p.x,p.y,colorOf(grid[r][c]),4,5)}
   grid=Array.from({length:N},()=>Array(N).fill(null));render();await sleep(700);
   pzStart();until=999;render();updateMs();updateTop();snapSave()}
+function pzClr(occ,cs){const o=[];for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(pzFits(occ,cs,r,c)){const z=pzPlace(occ,cs,r,c);if(z.ln)o.push({r,c,z})}return o}
+function pzDyn(n){let occ=grid.map(row=>row.map(v=>v?1:0));const out=[];
+  for(let k=0;k<n;k++){const cand=[];for(const cs of ALLROT){const o=pzClr(occ,cs);if(o.length){const b=o[rnd(o.length)];cand.push([cs.length*2+b.z.ln*4+R()*4,cs,b])}}
+    if(!cand.length)break;cand.sort((a,b)=>b[0]-a[0]);const pk=cand[rnd(Math.min(3,cand.length))];occ=pk[2].z.o;out.push({cells:pk[1],color:rnd(8),sp:-1,st:null,pz:[pk[2].r,pk[2].c]})}
+  return out}
+async function pzEnsure(){if(mode!=='daily'||over)return;const occ=grid.map(row=>row.map(v=>v?1:0));
+  if(tray.some(p=>p&&pzClr(occ,p.cells).length))return;
+  const n=tray.filter(Boolean).length||3,t=pzDyn(n);
+  if(t.length){let j=0;tray=tray.some(Boolean)?tray.map(x=>x?(t[j++]||null):null):[t[0]||null,t[1]||null,t[2]||null];if(!tray.some(Boolean))tray=[t[0],null,null];renderTray();snapSave();return}
+  busy=true;await pzNext(1);tray=newTray();renderTray();busy=false;snapSave()}
 function pzTray(){const g=EZ.pz.slice(0,3);EZ.pz=EZ.pz.slice(3);
   let occ=grid.map(row=>row.map(v=>v?1:0));
   for(const q of g){if(!pzFits(occ,q.cs,q.r,q.c)){EZ.pz=[];return null}const z=pzPlace(occ,q.cs,q.r,q.c);if(!z.ln){EZ.pz=[];return null}occ=z.o}
@@ -1559,6 +1569,7 @@ async function place(i,r,c){
   renderTray();busy=false;checkAch();
   if(over)return;
   if(mode==='daily'){dMoves++;updateMs()}
+  if(mode==='daily'){await pzEnsure();if(g!==gen)return}
   if(mode==='adv'&&goalMet()){advWin();return}
   if(mode==='adv'&&spec.g==='chain'&&advMoves>=par(spec)[1]*2){advFail('Hamleler bitti!');return}
   checkStuck();
