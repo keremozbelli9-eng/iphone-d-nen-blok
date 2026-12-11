@@ -363,7 +363,8 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 #menu .mrow .sec svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #menu .back{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:13px}
 #menu details summary{color:rgba(255,255,255,.6);font-size:14px}
-#menu .foot{display:none}#home .mine{border-top:0!important;padding-top:0;background:none!important;box-shadow:none!important}.ov .card .xcl{position:sticky!important;top:0;float:right;z-index:5;width:44px;height:44px;min-height:44px;margin:-8px -6px 0 0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(20,28,48,.92)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 4px 14px rgba(0,0,0,.5)!important}
+#menu .foot{display:none}.hs3d .pl{transform:translate(calc(var(--px,0)*var(--d)*14px),calc(var(--py,0)*var(--d)*9px))}
+#home .mine{border-top:0!important;padding-top:0;background:none!important;box-shadow:none!important}.ov .card .xcl{position:sticky!important;top:0;float:right;z-index:5;width:44px;height:44px;min-height:44px;margin:-8px -6px 0 0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(20,28,48,.92)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 4px 14px rgba(0,0,0,.5)!important}
 #map .bfx{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 25%,transparent 75%,rgba(0,0,0,.22)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,auto,160px 160px;mix-blend-mode:soft-light;opacity:.9}
 #map .band{filter:saturate(.9) contrast(1.05)}#map .terr{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:soft-light}
 #map .node{border:0;box-shadow:0 0 0 3px #f3d27a,0 0 0 5px rgba(60,40,0,.55),0 5px 0 5px var(--sd),0 14px 18px rgba(0,0,0,.55),inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.35)}
@@ -2354,46 +2355,60 @@ function homeScene(p){
   let s=4242;const r=()=>(s=s*16807%2147483647)/2147483647;
   const f=v=>(+v).toFixed(1);let defs='',gc=0;const W=400,H=800;
   const id=()=>p+'g'+(gc++);
-  const rg=(c,op)=>{const i=id();defs+=`<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity="${op==null?1:op}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;return`url(#${i})`};
-  const lg=(st,x1,y1,x2,y2)=>{const i=id();defs+=`<linearGradient id="${i}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a==null?1:a}"/>`).join('')}</linearGradient>`;return`url(#${i})`};
+  const rg=(c,op,o2)=>{const i=id();defs+=`<radialGradient id="${i}"><stop offset="0" stop-color="${c}" stop-opacity="${op==null?1:op}"/><stop offset="1" stop-color="${c}" stop-opacity="${o2||0}"/></radialGradient>`;return`url(#${i})`};
+  const lg=(st,x1,y1,x2,y2,u)=>{const i=id();defs+=`<linearGradient id="${i}" ${u?'':'gradientUnits="userSpaceOnUse"'} x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${st.map(([o,c,a])=>`<stop offset="${o}" stop-color="${c}" stop-opacity="${a==null?1:a}"/>`).join('')}</linearGradient>`;return`url(#${i})`};
   const A=(at,v,d,b)=>`<animate attributeName="${at}" values="${v}" dur="${f(d)}s" begin="${f(b||0)}s" repeatCount="indefinite"/>`;
   const AT=(t,v,d,b)=>`<animateTransform attributeName="transform" type="${t}" values="${v}" dur="${f(d)}s" begin="${f(b||0)}s" repeatCount="indefinite" additive="sum"/>`;
   const G={};const glow=(x,y,R,c,op,anim)=>`<circle cx="${f(x)}" cy="${f(y)}" r="${f(R)}" fill="${G[c]||(G[c]=rg(c))}" opacity="${op==null?1:op}">${anim||''}</circle>`;
-  let o='';
-  o+=`<rect width="${W}" height="${H}" fill="${lg([[0,'#041226'],[.3,'#0a2e35'],[.55,'#0f5a3c'],[.72,'#2f8a55'],[1,'#0a3a22']],0,0,0,H)}"/>`;
-  o+=glow(200,470,320,'#bff5c8',.28);
-  for(let i=0;i<70;i++){const x=r()*W,y=r()*330,k=.4+r()*1;o+=`<path transform="translate(${f(x)} ${f(y)}) scale(${f(k)})" d="M0-5L1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z" fill="#fff">${A('opacity','1;.15;1',2+r()*3,-r()*3)}</path>`}
-  [[60,40,1],[250,24,5]].forEach(([x,y,b])=>{o+=`<g opacity="0"><path d="M${x} ${y}l-60 -22" stroke="${lg([[0,'#fff',1],[1,'#fff',0]],x,y,x-60,y-22)}" stroke-width="2.4" stroke-linecap="round"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;150 56" keyTimes="0;.88;1" dur="8s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.88;.93;1" dur="8s" begin="${b}s" repeatCount="indefinite"/></g>`});
-  o+=glow(318,92,110,'#eaffef',.4,A('opacity','.3;.5;.3',6))+`<mask id="${p}m"><circle cx="318" cy="92" r="30" fill="#fff"/><circle cx="332" cy="82" r="26" fill="#000"/></mask><circle cx="318" cy="92" r="30" fill="#f4fff6" mask="url(#${p}m)"/>`;
-  for(let k=0;k<3;k++){const y=120+k*34;let d=`M-30 ${y}`;for(let j=1;j<=5;j++){const x=-30+j*92;d+=`C${f(x-60)} ${f(y-30+Math.sin(j+k)*18)} ${f(x-30)} ${f(y+26+Math.cos(j*1.4+k)*14)} ${f(x)} ${f(y+Math.sin(j*2+k)*10)}`}
-    o+=`<path d="${d}" fill="none" stroke="${lg([[0,'#7fffb0',0],[.3,'#7fffb0',.6],[.6,'#eafff2',.45],[1,'#3fd38a',0]],0,0,W,0)}" stroke-width="${34-k*9}" stroke-linecap="round">${A('opacity','.3;.9;.45;.3',7+k*1.6,-k*2)}${AT('translate',`0 0;${16-k*7} -8;0 0`,9+k*2,-k)}</path>`}
-  const ridge=(y,amp,wl,ph,fill,snow,sharp)=>{const pts=[];for(let x=-10;x<=W+10;x+=8){let v;if(sharp){const t=((x/wl+ph)%2+2)%2;v=1-Math.abs(t-1)+Math.sin(x/19+ph)*.1}else v=Math.sin(x/wl+ph)*.6+Math.sin(x/(wl*.4)+ph*1.7)*.3;pts.push([x,y-v*amp])}
-    const top=pts.map((q,i)=>(i?'L':'M')+q[0]+' '+f(q[1])).join('');let t=`<path d="${top}L${W+10} ${H}L-10 ${H}Z" fill="${fill}"/>`;
-    if(snow){let sd='';for(let i=1;i<pts.length-1;i++){const[x,yy]=pts[i];if(yy<pts[i-1][1]&&yy<=pts[i+1][1]&&yy<y-amp*.55){sd+=`M${x-16} ${f(yy+18)}L${x} ${f(yy)}L${x+16} ${f(yy+18)}l-5-3-5 4-6-5-6 5-5-4z`}}t+=`<path d="${sd}" fill="#f2fff6"/>`}
-    return t};
-  o+=ridge(380,120,58,1.3,'#5e8f9e',1,1);
-  o+=`<rect y="330" width="${W}" height="60" fill="${lg([[0,'#d8fbe4',0],[.5,'#d8fbe4',.35],[1,'#d8fbe4',0]],0,330,0,390)}">${AT('translate','-20 0;20 0;-20 0',14)}</rect>`;
-  o+=ridge(450,95,70,2.6,'#2f6e5c',1,1);
-  o+=ridge(520,50,90,.4,'#1f5a3c');
-  const cloud=(x,y,k,d,b)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity=".85"><g>${AT('translate','-60 0;60 0;-60 0',d,b)}<ellipse rx="44" ry="13" fill="#eafff1"/><ellipse cx="-18" cy="-9" rx="20" ry="13" fill="#eafff1"/><ellipse cx="12" cy="-12" rx="24" ry="16" fill="#fff"/><ellipse rx="44" ry="13" cy="6" fill="#9fd8b6" opacity=".35"/></g></g>`;
-  o+=cloud(90,300,.9,40,0)+cloud(300,250,.7,50,-20)+cloud(230,410,.6,36,-8);
-  const island=(x,y,k,b,tower)=>`<g transform="translate(${x} ${y}) scale(${k})"><g>${AT('translate','0 0;0 -10;0 0',6,b)}${glow(0,10,90,'#9dffc0',.3)}<path d="M-50 0q50 14 100 0l-18 22-12 4-12 28-8 34-8-30-12-12-14-6z" fill="#4c3a2c"/><path d="M-50 0q50 14 100 0l-18 22q-32 8-64 0z" fill="#6b5240"/><path d="M-50 0q50 14 100 0q-10-13-50-13t-50 13z" fill="#5fd17e"/><path d="M34 8v110" stroke="#e6fbff" stroke-width="7" stroke-dasharray="8 6" stroke-linecap="round" opacity=".9">${A('stroke-dashoffset','0;-14',.55)}</path>${glow(34,120,24,'#e6fbff',.7)}
-${tower?`<g transform="translate(-10 -8)"><path d="M-12 0V-52l12-10 12 10V0Z" fill="#cfd8cf"/><path d="M0-62l12 10V0H0Z" fill="#9fb0a2"/><path d="M-15-52L0-70 15-52Z" fill="#b8323f"/><rect x="-4" y="-40" width="6" height="10" rx="3" fill="#ffd36b">${A('opacity','1;.5;1;.8;1',2.2)}</rect><rect x="-4" y="-20" width="6" height="8" rx="3" fill="#ffd36b">${A('opacity','.8;1;.5;1;.8',1.7)}</rect><path d="M0-70v-14l14 4-14 4" fill="#fff">${AT('skewY','0;10;0',2)}</path></g>`:''}
-<g transform="translate(22 -6)"><path d="M0-30L11-6H-11Z" fill="#1e6a3e"/><path d="M0-20L13 4H-13Z" fill="#2a8a4f"/></g><g transform="translate(-34 -4) scale(.7)"><path d="M0-30L11-6H-11Z" fill="#1e6a3e"/><path d="M0-20L13 4H-13Z" fill="#2a8a4f"/></g></g></g>`;
-  o+=island(78,215,.85,0,1)+island(335,330,.45,-3,0);
-  [[150,250,1],[175,275,.6],[290,200,.7],[40,350,.5]].forEach(([x,y,k],i)=>{o+=`<g transform="translate(${x} ${y}) scale(${k})"><g>${AT('translate','0 0;0 -7;0 0',4+i,-i)}<path d="M-10 0h20l-6 10-8 4z" fill="#5a4636"/><path d="M-10 0q10-6 20 0z" fill="#6fe08d"/></g></g>`});
-  o+=`<g><path d="M-16 0q8-10 16-2q8-8 16 2q-8-4-16 3q-8-7-16-3z" fill="#0c2418"><animateTransform attributeName="transform" type="scale" values="1 1;1 .4;1 1" dur=".9s" repeatCount="indefinite"/></path><animateMotion dur="22s" repeatCount="indefinite" rotate="auto" path="M-40 180C80 120 160 240 260 170S420 120 460 200"/></g>`;
-  o+=`<g transform="scale(.6)"><path d="M-16 0q8-10 16-2q8-8 16 2q-8-4-16 3q-8-7-16-3z" fill="#0c2418"><animateTransform attributeName="transform" type="scale" values="1 1;1 .4;1 1" dur=".8s" repeatCount="indefinite"/></path><animateMotion dur="30s" begin="-12s" repeatCount="indefinite" path="M700 380C560 300 460 420 340 340S120 300 -40 360"/></g>`;
-  o+=`<path d="M0 640Q120 600 200 640T400 630V800H0Z" fill="#123f27"/>`;
-  o+=`<path d="M160 560Q210 600 170 650T230 800H300Q250 720 280 650T210 560Z" fill="${lg([[0,'#bff5e0'],[.5,'#4fc0b0'],[1,'#1f7a8a']],0,560,0,800)}" opacity=".85"/>`;
-  for(let i=0;i<7;i++){o+=`<path d="M${f(190+i*8)} ${f(590+i*30)}h${f(18-i)}" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 14">${A('stroke-dashoffset','0;-20',1.4+i*.2)}${A('opacity','.2;.9;.2',2,-i*.3)}</path>`}
-  const pine=(x,y,k,c1,c2)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})"><rect x="-2.5" y="4" width="5" height="10" fill="#3a2614"/><path d="M0-36L13-12H-13Z" fill="${c1}"/><path d="M0-26L16 0H-16Z" fill="${c2}"/><path d="M0-16L18 8H-18Z" fill="${c1}"/><path d="M0-36L5-28 1-29 0-26-2-29-5-28Z" fill="#fff" opacity=".85"/></g>`;
-  for(let i=0;i<22;i++){const x=r()*W;if(x>150&&x<300)continue;o+=pine(x,600+r()*60,.8+r()*.7,'#0f4a2a','#1b6a3c')}
-  o+=`<path d="M0 720Q100 690 200 720T400 710V800H0Z" fill="#08291a"/>`;
-  for(let i=0;i<14;i++){const x=r()*W;o+=pine(x,735+r()*40,1.2+r()*.6,'#062014','#0b3220')}
-  for(let i=0;i<26;i++){const x=r()*W,y=430+r()*340,d=3+r()*4,b=-r()*6;o+=`<g transform="translate(${f(x)} ${f(y)})">${AT('translate',`0 0;${f(r()*40-20)} ${f(-10-r()*24)};${f(r()*30-15)} ${f(r()*16-8)};0 0`,d*2,b)}<circle r="8" fill="${G['#d9ff7a']||(G['#d9ff7a']=rg('#d9ff7a'))}">${A('opacity','0;1;.2;1;0',d,b)}</circle><circle r="1.8" fill="#fff">${A('opacity','0;1;.2;1;0',d,b)}</circle></g>`}
-  for(let i=0;i<14;i++){const x=r()*W,d=6+r()*6,b=-r()*d;o+=`<g transform="translate(${f(x)} 800)"><path d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#fff">${AT('translate',`0 0;${f(r()*40-20)} -700`,d,b)}${A('opacity','0;1;1;0',d,b)}</path></g>`}
-  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defs}</defs>${o}</svg>`;
+  defs+=`<filter id="${p}bl6" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="${p}bl2"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="${p}rk"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.2 .9"/><feComposite in2="SourceGraphic" operator="in"/></filter>`;
+  const L=(d,inner)=>`<g class="pl" style="--d:${d}">${inner}</g>`;
+  // SKY
+  let sky=`<rect x="-40" y="-40" width="${W+80}" height="${H+80}" fill="${lg([[0,'#030b1c'],[.28,'#07233a'],[.5,'#0b4a40'],[.66,'#1d7a52'],[1,'#062a18']],0,0,0,H)}"/>`;
+  sky+=glow(200,470,340,'#bff5c8',.22);
+  for(let i=0;i<110;i++){const x=r()*W,y=r()*340,k=r();sky+=k>.9?`<path transform="translate(${f(x)} ${f(y)}) scale(${f(.5+k*.6)})" d="M0-5L1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z" fill="#fff">${A('opacity','1;.2;1',2+r()*3,-r()*3)}</path>`:`<circle cx="${f(x)}" cy="${f(y)}" r="${f(.4+k*.8)}" fill="#fff" opacity="${f(.3+k*.6)}"/>`}
+  sky+=glow(318,92,130,'#eaffef',.35,A('opacity','.28;.45;.28',6))+`<circle cx="318" cy="92" r="30" fill="${rg('#fbfff6',1,.92)}"/><circle cx="309" cy="85" r="6" fill="#dfe9dc" opacity=".5"/><circle cx="326" cy="101" r="4" fill="#dfe9dc" opacity=".45"/><circle cx="324" cy="80" r="2.6" fill="#dfe9dc" opacity=".4"/>`;
+  for(let k=0;k<3;k++){const y=120+k*34;let d=`M-40 ${y}`;for(let j=1;j<=5;j++){const x=-40+j*96;d+=`C${f(x-60)} ${f(y-30+Math.sin(j+k)*18)} ${f(x-30)} ${f(y+26+Math.cos(j*1.4+k)*14)} ${f(x)} ${f(y+Math.sin(j*2+k)*10)}`}
+    sky+=`<path d="${d}" fill="none" stroke="${lg([[0,'#7fffb0',0],[.3,'#7fffb0',.5],[.6,'#eafff2',.38],[1,'#3fd38a',0]],0,0,W,0)}" stroke-width="${38-k*9}" stroke-linecap="round" filter="url(#${p}bl2)">${A('opacity','.3;.85;.45;.3',7+k*1.6,-k*2)}${AT('translate',`0 0;${16-k*7} -8;0 0`,9+k*2,-k)}</path>`}
+  // MOUNTAINS with lit/shadow faces
+  const range=(y,amp,wl,ph,cl,cd,snow,haze)=>{const pts=[];for(let x=-50;x<=W+50;x+=6){const t=((x/wl+ph)%2+2)%2;const v=1-Math.abs(t-1)+Math.sin(x/17+ph)*.07+Math.sin(x/7+ph*3)*.025;pts.push([x,y-v*amp])}
+    let o=`<path d="${pts.map((q,i)=>(i?'L':'M')+f(q[0])+' '+f(q[1])).join('')}L${W+50} ${H}L-50 ${H}Z" fill="${lg([[0,cl],[1,cd]],0,y-amp,0,y+80)}"/>`;
+    // shadow faces: for each slope going down to the right (light from moon top-right => left-facing slopes darker)
+    let sh='';for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]];if(b[1]>a[1]){}else{sh+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}L${f(b[0])} ${y+90}L${f(a[0])} ${y+90}Z`}}
+    o+=`<path d="${sh}" fill="#000" opacity=".22"/>`;
+    if(snow){let sd='',sd2='';for(let i=2;i<pts.length-2;i++){const[x,yy]=pts[i];if(yy<pts[i-1][1]&&yy<=pts[i+1][1]&&yy<y-amp*.6){const w=18+amp*.06;sd+=`M${f(x-w)} ${f(yy+w*1.1)}L${f(x)} ${f(yy)}L${f(x+w)} ${f(yy+w*1.1)}l-6-4-5 5-6-6-5 6-6-5-5 4z`;sd2+=`M${f(x)} ${f(yy)}L${f(x-w)} ${f(yy+w*1.1)}l5-3 5 4 5-5 4 4L${f(x)} ${f(yy+w*1.05)}Z`}}o+=`<path d="${sd}" fill="#f2fbff"/><path d="${sd2}" fill="#9fb8c8" opacity=".55"/>`}
+    o+=`<rect x="-50" y="${y-30}" width="${W+100}" height="120" fill="${lg([[0,haze,0],[.55,haze,.5],[1,haze,0]],0,y-30,0,y+90)}"/>`;return o};
+  let far=range(385,140,62,1.3,'#7aa6b8','#3d6a78',1,'#cfeee4');
+  far+=`<rect x="-40" y="330" width="${W+80}" height="60" fill="${lg([[0,'#d8fbe4',0],[.5,'#d8fbe4',.3],[1,'#d8fbe4',0]],0,330,0,390)}" filter="url(#${p}bl6)">${AT('translate','-20 0;20 0;-20 0',14)}</rect>`;
+  let mid=range(455,105,74,2.6,'#3f8a72','#1d4f3e',1,'#a8e6c4')+range(525,55,96,.4,'#2a7048','#123c26',0,'#8fd8a8');
+  // clouds (volumetric)
+  const cloud=(x,y,k,d,b)=>`<g transform="translate(${x} ${y}) scale(${k})" opacity=".9"><g>${AT('translate','-60 0;60 0;-60 0',d,b)}<g filter="url(#${p}bl2)"><ellipse rx="46" ry="13" fill="#cfeedd"/><ellipse cx="-18" cy="-9" rx="22" ry="14" fill="#eafff1"/><ellipse cx="12" cy="-13" rx="26" ry="17" fill="#fff"/><ellipse cx="30" cy="-4" rx="16" ry="10" fill="#f4fff8"/></g><ellipse rx="46" ry="10" cy="7" fill="#7fb89a" opacity=".45" filter="url(#${p}bl2)"/></g></g>`;
+  // ISLAND 3D
+  const isl=(x,y,k,b,tower)=>{let o=`<g transform="translate(${x} ${y}) scale(${k})"><g>${AT('translate','0 0;0 -10;0 0',6,b)}${glow(0,30,110,'#9dffc0',.22)}`;
+    o+=`<path d="M-56 2C-40 14 40 14 56 2L44 26 30 34 22 62 10 104 2 128-6 100-16 66-30 40-46 28Z" fill="${lg([[0,'#8a6c50'],[.45,'#5e4632'],[1,'#2a1d14']],0,0,1,0,1)}"/>`;
+    o+=`<path d="M-56 2C-40 14 40 14 56 2L44 26 30 34 22 62 10 104 2 128-6 100-16 66-30 40-46 28Z" fill="#000" filter="url(#${p}rk)" opacity=".5"/>`;
+    o+=`<path d="M-46 22Q0 34 44 22M-36 44Q0 54 30 42M-22 70Q0 78 18 68" stroke="#2a1c12" stroke-width="1.6" fill="none" opacity=".6"/>`;
+    o+=`<path d="M10 104L2 128-6 100Z" fill="#1c130c"/><path d="M-30 30q-2 20 3 34M-12 40q-3 26 2 46M24 36q4 18 0 30" stroke="#3a5a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+    o+=`<ellipse cx="0" cy="0" rx="57" ry="11" fill="${lg([[0,'#8bef9f'],[.5,'#4fbf6c'],[1,'#2a8a4a']],0,0,1,1,1)}"/><path d="M-57 0C-40 12 40 12 57 0C40 9-40 9-57 0Z" fill="#2c7a40"/><ellipse cx="-8" cy="-3" rx="40" ry="5" fill="#bfffd0" opacity=".35"/>`;
+    o+=`<path d="M40 6Q46 40 44 130" stroke="${lg([[0,'#e6fbff',.9],[1,'#bfe9ff',0]],0,0,0,1,1)}" stroke-width="5" fill="none">${A('stroke-dasharray','6 4;5 5;6 4',1)}</path><path d="M40 6Q46 40 44 130" stroke="#fff" stroke-width="1.6" fill="none" stroke-dasharray="3 9">${A('stroke-dashoffset','0;-24',.8)}</path>`;
+    if(tower)o+=`<g transform="translate(-14 -6)"><ellipse cx="0" cy="2" rx="16" ry="3" fill="#1a4a26" opacity=".5"/><path d="M-12 0V-52l12-10 12 10V0Z" fill="${lg([[0,'#eef3ec'],[.5,'#cfd8cf'],[1,'#8e9e90']],0,0,1,0,1)}"/><path d="M-15-52L0-72 15-52Z" fill="${lg([[0,'#e0505c'],[1,'#7a1a24']],0,0,1,0,1)}"/><rect x="-4" y="-40" width="6" height="10" rx="3" fill="#ffd36b">${A('opacity','1;.5;1;.8;1',2.2)}</rect><rect x="-4" y="-20" width="6" height="8" rx="3" fill="#ffd36b">${A('opacity','.8;1;.5;1;.8',1.7)}</rect>${glow(0,-35,22,'#ffd36b',.35)}</g>`;
+    const tree=(tx,ty,sc)=>`<g transform="translate(${tx} ${ty}) scale(${sc})"><rect x="-1.5" y="-4" width="3" height="6" fill="#3a2614"/><path d="M0-32L12-10H-12Z" fill="#17603a"/><path d="M0-32L12-10H0Z" fill="#0e4428"/><path d="M0-22L14 2H-14Z" fill="#1f7a46"/><path d="M0-22L14 2H0Z" fill="#14552f"/></g>`;
+    o+=tree(24,-2,.9)+tree(36,0,.6)+tree(-38,-1,.7);
+    return o+`</g></g>`};
+  // waterfall river, foreground
+  let near=`<path d="M-40 640Q120 596 200 640T440 628V840H-40Z" fill="${lg([[0,'#1b5a36'],[1,'#0a2a18']],0,600,0,800)}"/>`;
+  near+=`<path d="M160 560Q210 600 170 650T230 800H300Q250 720 280 650T210 560Z" fill="${lg([[0,'#d6fff0'],[.45,'#58c8b8'],[1,'#12607a']],0,560,0,800)}" opacity=".88"/>`;
+  for(let i=0;i<7;i++){near+=`<path d="M${f(190+i*8)} ${f(590+i*30)}h${f(18-i)}" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 14">${A('stroke-dashoffset','0;-20',1.4+i*.2)}${A('opacity','.2;.9;.2',2,-i*.3)}</path>`}
+  near+=`<ellipse cx="215" cy="575" rx="70" ry="16" fill="#e8fff4" opacity=".35" filter="url(#${p}bl6)"/>`;
+  const pine=(x,y,k,c1,c2)=>`<g transform="translate(${f(x)} ${f(y)}) scale(${f(k)})"><rect x="-2.5" y="4" width="5" height="10" fill="#2a1a0c"/><path d="M0-38L14-12H-14Z" fill="${c1}"/><path d="M0-38L14-12H0Z" fill="${c2}"/><path d="M0-27L17 0H-17Z" fill="${c1}"/><path d="M0-27L17 0H0Z" fill="${c2}"/><path d="M0-16L19 9H-19Z" fill="${c1}"/><path d="M0-16L19 9H0Z" fill="${c2}"/><path d="M0-38L5-30 1-31 0-28-2-31-5-30Z" fill="#fff" opacity=".8"/></g>`;
+  for(let i=0;i<24;i++){const x=r()*W;if(x>150&&x<300)continue;near+=pine(x,600+r()*60,.8+r()*.7,'#1b6a3c','#0f4a2a')}
+  near+=`<rect x="-40" y="640" width="${W+80}" height="50" fill="${lg([[0,'#bff5d8',0],[.5,'#bff5d8',.22],[1,'#bff5d8',0]],0,640,0,690)}" filter="url(#${p}bl6)">${AT('translate','20 0;-20 0;20 0',16)}</rect>`;
+  let front=`<path d="M-40 720Q100 690 200 720T440 710V840H-40Z" fill="#06231a"/>`;
+  for(let i=0;i<14;i++){const x=r()*W;front+=pine(x,735+r()*40,1.2+r()*.6,'#0b3220','#051a10')}
+  for(let i=0;i<26;i++){const x=r()*W,y=430+r()*340,d=3+r()*4,b=-r()*6;front+=`<g transform="translate(${f(x)} ${f(y)})">${AT('translate',`0 0;${f(r()*40-20)} ${f(-10-r()*24)};${f(r()*30-15)} ${f(r()*16-8)};0 0`,d*2,b)}<circle r="8" fill="${G['#d9ff7a']||(G['#d9ff7a']=rg('#d9ff7a'))}">${A('opacity','0;1;.2;1;0',d,b)}</circle><circle r="1.8" fill="#fff">${A('opacity','0;1;.2;1;0',d,b)}</circle></g>`}
+  const birds=`<g><path d="M-16 0q8-10 16-2q8-8 16 2q-8-4-16 3q-8-7-16-3z" fill="#0c2418"><animateTransform attributeName="transform" type="scale" values="1 1;1 .4;1 1" dur=".9s" repeatCount="indefinite"/></path><animateMotion dur="22s" repeatCount="indefinite" rotate="auto" path="M-40 180C80 120 160 240 260 170S420 120 460 200"/></g>`;
+  let mini='';[[150,250,1],[175,275,.6],[290,200,.7],[40,350,.5]].forEach(([x,y,k],i)=>{mini+=`<g transform="translate(${x} ${y}) scale(${k})"><g>${AT('translate','0 0;0 -7;0 0',4+i,-i)}<path d="M-12 0q12 6 24 0l-7 10-9 5z" fill="${lg([[0,'#7a5e44'],[1,'#3a2a1c']],0,0,1,0,1)}"/><ellipse rx="12" ry="3" fill="#6fe08d"/></g></g>`});
+  const o=L(.15,sky)+L(.3,far+birds)+L(.45,cloud(90,300,.9,40,0)+cloud(300,250,.7,50,-20))+L(.55,mid)+L(.8,mini+isl(335,330,.45,-3,0))+L(1,isl(80,215,.9,0,1)+cloud(230,410,.6,36,-8))+L(1.3,near)+L(1.7,front);
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="hs3d"><defs>${defs}</defs>${o}</svg>`;
 }
 function realScene(P){
   let sd=11;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -2420,33 +2435,52 @@ function realScene(P){
   for(let i=0;i<16;i++){o+=`<circle cx="${(R()*W).toFixed(0)}" cy="${(700+R()*140).toFixed(0)}" r="1.8" fill="#ffe9a0" filter="url(#${P}b3)" class="ff" style="animation-delay:${(R()*5).toFixed(1)}s;animation-duration:${(3+R()*3).toFixed(1)}s"/>`}
   return o+`</svg>`}
 
+
+(function(){let tx=0,ty=0,px=0,py=0,last=0;const de=document.documentElement;
+addEventListener('pointermove',e=>{tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;last=performance.now()},{passive:true});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tx=Math.max(-1,Math.min(1,e.gamma/25));ty=Math.max(-1,Math.min(1,(e.beta-45)/25));last=performance.now()},{passive:true});
+function tick(t){const h=document.getElementById('home'),m=document.getElementById('menu');if((h&&!h.classList.contains('hide'))||(m&&!m.classList.contains('hide'))){const idle=t-last>2500;const gx=idle?Math.sin(t/3800)*.8:tx,gy=idle?Math.cos(t/5200)*.5:ty;px+=(gx-px)*.06;py+=(gy-py)*.06;de.style.setProperty('--px',px.toFixed(3));de.style.setProperty('--py',py.toFixed(3))}requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
 document.querySelectorAll('#home,#menu').forEach((el,i)=>{const d=document.createElement('div');d.className='hbg';d.innerHTML=homeScene('hs'+i);el.prepend(d)});
 function gameIcon(p){
-  const C=[['#ff5d6c','#ffb3bb'],['#ffd93d','#fff2a8'],['#36c9f5','#b8f0ff'],['#4fd17a','#c4f7d3'],['#ffffff','#ffffff'],['#b46bff','#e5ccff'],['#ff9f3d','#ffd8ad'],['#5b7cff','#c4d0ff'],['#ff7ac8','#ffd0ec']];
+  const C=[['#ff5d6c','#ffb3bb','#b8283a'],['#ffd93d','#fff2a8','#c79a00'],['#36c9f5','#b8f0ff','#127aa8'],['#4fd17a','#c4f7d3','#1f8a45'],['#ffffff','#ffffff','#9fb0a6'],['#b46bff','#e5ccff','#6a2fb8'],['#ff9f3d','#ffd8ad','#b85f00'],['#5b7cff','#c4d0ff','#2a3fb0'],['#ff7ac8','#ffd0ec','#b02c7a']];
+  const R=80,arc=(a0,a1)=>{const r=a=>a*Math.PI/180,x0=R*Math.cos(r(a0)),y0=R*Math.sin(r(a0)),x1=R*Math.cos(r(a1)),y1=R*Math.sin(r(a1));return{d:`M${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`,x1,y1,a1}};
+  const arrow=(a0,a1)=>{const q=arc(a0,a1);return`<path d="${q.d}" fill="none" stroke="#5a3a00" stroke-opacity=".45" stroke-width="13" stroke-linecap="round" transform="translate(0 3)"/><path d="${q.d}" fill="none" stroke="url(#${p}r)" stroke-width="11" stroke-linecap="round"/><path d="${q.d}" fill="none" stroke="#fff8d8" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round" transform="translate(-1 -2)"/><g transform="translate(${q.x1.toFixed(1)} ${q.y1.toFixed(1)}) rotate(${a1+90})"><path d="M-8-14L14 0-8 14Z" fill="#5a3a00" opacity=".45" transform="translate(0 3)"/><path d="M-8-14L14 0-8 14Z" fill="url(#${p}r)" stroke="#fff2b0" stroke-width="1.2" stroke-linejoin="round"/></g>`};
   let blocks='';
-  for(let i=0;i<9;i++){const x=(i%3)*30-45,y=Math.floor(i/3)*30-45,[c,l]=C[i];
-    if(i===4){blocks+=`<g transform="translate(${x} ${y})"><rect width="27" height="27" rx="7" fill="#f4fff6"/><path d="M13.5 5l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V8z" fill="#d7263d"/><path d="M11.5 18v-5.5m2 5.5v-6.5m2 6.5v-5.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g>`;continue}
-    blocks+=`<g transform="translate(${x} ${y})"><rect width="27" height="27" rx="7" fill="${c}"/><rect width="27" height="27" rx="7" fill="url(#${p}s)"/><path d="M5 6.5q0-2 2-2h9" stroke="${l}" stroke-width="3" stroke-linecap="round" fill="none" opacity=".9"/></g>`}
+  for(let i=0;i<9;i++){const x=(i%3)*31-46,y=Math.floor(i/3)*31-46,[c,l,dk]=C[i];
+    if(i===4){blocks+=`<g transform="translate(${x} ${y})"><rect y="3" width="28" height="28" rx="7" fill="#7f9488"/><rect width="28" height="28" rx="7" fill="url(#${p}w)"/><path d="M14 4.5l7.5 3v6.2c0 5.2-3.7 7.9-7.5 9.5-3.8-1.6-7.5-4.3-7.5-9.5V7.5z" fill="url(#${p}sh)" stroke="#7a0f1e" stroke-width=".8"/><path d="M11.6 18.5v-5.8m2.4 5.8v-7m2.4 7v-5.8" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><rect width="28" height="14" rx="7" fill="#fff" opacity=".35"/></g>`;continue}
+    blocks+=`<g transform="translate(${x} ${y})"><rect y="3" width="28" height="28" rx="7" fill="${dk}"/><rect width="28" height="28" rx="7" fill="${c}"/><rect width="28" height="28" rx="7" fill="url(#${p}s)"/><rect x="3" y="2.5" width="22" height="11" rx="5.5" fill="#fff" opacity=".32"/><path d="M6 7q0-2.4 2.4-2.4h8" stroke="${l}" stroke-width="2.6" stroke-linecap="round" fill="none"/></g>`}
   return `<svg viewBox="0 0 200 200" aria-label="Dönen Blok ikonu"><defs>
-<radialGradient id="${p}b" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#2fae63"/><stop offset=".55" stop-color="#0f5a32"/><stop offset="1" stop-color="#062615"/></radialGradient>
-<linearGradient id="${p}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
-<linearGradient id="${p}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffc23d"/><stop offset="1" stop-color="#c98a00"/></linearGradient>
-<radialGradient id="${p}g"><stop offset="0" stop-color="#bfffd4" stop-opacity=".7"/><stop offset="1" stop-color="#bfffd4" stop-opacity="0"/></radialGradient>
+<radialGradient id="${p}b" cx=".5" cy=".3" r=".85"><stop offset="0" stop-color="#3cc77a"/><stop offset=".45" stop-color="#148a4c"/><stop offset=".8" stop-color="#0a4a2a"/><stop offset="1" stop-color="#05301b"/></radialGradient>
+<linearGradient id="${p}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+<linearGradient id="${p}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfeee6"/></linearGradient>
+<linearGradient id="${p}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a6a"/><stop offset="1" stop-color="#b3172c"/></linearGradient>
+<linearGradient id="${p}r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".35" stop-color="#ffd25a"/><stop offset=".7" stop-color="#f0a81e"/><stop offset="1" stop-color="#b87800"/></linearGradient>
+<linearGradient id="${p}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f7048"/><stop offset="1" stop-color="#06301a"/></linearGradient>
+<linearGradient id="${p}pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03200f" stop-opacity=".75"/><stop offset="1" stop-color="#021208" stop-opacity=".85"/></linearGradient>
+<radialGradient id="${p}g"><stop offset="0" stop-color="#d8ffe6" stop-opacity=".55"/><stop offset="1" stop-color="#d8ffe6" stop-opacity="0"/></radialGradient>
+<radialGradient id="${p}v" cx=".5" cy=".5" r=".72"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<clipPath id="${p}c"><rect width="200" height="200" rx="46"/></clipPath>
 </defs>
-<rect width="200" height="200" rx="46" fill="url(#${p}b)"/>
-<path d="M0 160L40 120 62 138 100 96 136 134 160 116 200 150V200H0Z" fill="#0a3a22" opacity=".8"/><path d="M100 96l-12 13 6-2 6 4 6-4 6 2zM40 120l-9 9 5-1 4 3 4-3 5 1z" fill="#eaf7ef" opacity=".8"/>
-${[[30,34],[168,40],[150,22],[44,62],[176,82]].map(([x,y],i)=>`<path transform="translate(${x} ${y})" d="M0-4L1-1 4 0 1 1 0 4-1 1-4 0-1-1Z" fill="#fff"><animate attributeName="opacity" values="1;.2;1" dur="${2+i*.4}s" repeatCount="indefinite"/></path>`).join('')}
-<circle cx="100" cy="100" r="80" fill="url(#${p}g)"/>
-<g transform="translate(100 100)">
- <g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="12s" repeatCount="indefinite"/>
-  <path d="M-62-24A66 66 0 0 1 24-62" fill="none" stroke="url(#${p}r)" stroke-width="9" stroke-linecap="round"/><path d="M18-74l18 10-16 12z" fill="#ffc23d"/>
-  <path d="M62 24A66 66 0 0 1-24 62" fill="none" stroke="url(#${p}r)" stroke-width="9" stroke-linecap="round"/><path d="M-18 74l-18-10 16-12z" fill="#ffc23d"/>
-  <circle r="66" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2" stroke-dasharray="3 7"/>
- </g>
- <g transform="rotate(12)"><animateTransform attributeName="transform" type="rotate" values="12;12;102;102" keyTimes="0;.7;.85;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1"/>
-  <rect x="-50" y="-50" width="100" height="100" rx="16" fill="#062615" opacity=".55"/>
+<g clip-path="url(#${p}c)">
+<rect width="200" height="200" fill="url(#${p}b)"/>
+<path d="M100 0L70 200H130Z" fill="#fff" opacity=".05"/><path d="M40 0L20 200H70Z" fill="#fff" opacity=".035"/><path d="M160 0L140 200H185Z" fill="#fff" opacity=".035"/>
+${[[28,30,1],[170,36,.8],[150,18,.6],[46,58,.7],[178,78,.6],[20,90,.5]].map(([x,y,k],i)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-5L1.2-1.2 5 0 1.2 1.2 0 5-1.2 1.2-5 0-1.2-1.2Z" fill="#fff"><animate attributeName="opacity" values="1;.25;1" dur="${2+i*.4}s" repeatCount="indefinite"/></path>`).join('')}
+<path d="M-5 168L32 128 50 142 86 100 104 118 122 104 160 136 178 124 205 146V205H-5Z" fill="url(#${p}m)" opacity=".95"/>
+<path d="M86 100L104 118 96 116 90 121 84 115 76 118ZM32 128L44 140 38 139 33 143 29 138 24 139Z" fill="#f2fbf6" opacity=".9"/><path d="M86 100L76 118 84 115 86 121Z" fill="#a9c3b6" opacity=".7"/>
+<path d="M-5 186L40 160 80 176 120 158 160 174 205 160V205H-5Z" fill="#05301b" opacity=".9"/>
+<circle cx="100" cy="100" r="86" fill="url(#${p}g)"/>
+<g transform="translate(100 102)">
+
+ <g transform="scale(.8)"><g transform="rotate(10)"><animateTransform attributeName="transform" type="rotate" values="10;10;100;100" keyTimes="0;.7;.86;1" dur="5s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 0 .2 1;0 0 1 1"/>
+  <rect x="-53" y="-50" width="106" height="110" rx="18" fill="#000" opacity=".3" transform="translate(0 6)"/>
+  <rect x="-53" y="-53" width="106" height="110" rx="18" fill="url(#${p}pl)" stroke="#9fe8bf" stroke-opacity=".35" stroke-width="1.5"/>
   ${blocks}
- </g>
+ </g></g>
+ <g><animateTransform attributeName="transform" type="rotate" values="0;360" dur="14s" repeatCount="indefinite"/>
+  ${arrow(195,290)}${arrow(15,110)}
+ </g></g>
+<rect width="200" height="200" fill="url(#${p}v)"/>
+<rect x="1.5" y="1.5" width="197" height="197" rx="45" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
 </g>
 </svg>`;
 }
