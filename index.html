@@ -363,7 +363,7 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 #menu .mrow .sec svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #menu .back{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:13px}
 #menu details summary{color:rgba(255,255,255,.6);font-size:14px}
-#menu .foot{display:none}
+#menu .foot{display:none}#home .mine{border-top:0!important;padding-top:0;background:none!important;box-shadow:none!important}.ov .card .xcl{position:sticky!important;top:0;float:right;z-index:5;width:44px;height:44px;min-height:44px;margin:-8px -6px 0 0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(20,28,48,.92)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 4px 14px rgba(0,0,0,.5)!important}
 #map .bfx{position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(130% 60% at 50% 50%,transparent 55%,rgba(0,0,0,.38) 100%),linear-gradient(180deg,rgba(255,255,255,.07),transparent 25%,transparent 75%,rgba(0,0,0,.22)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");background-size:auto,auto,160px 160px;mix-blend-mode:soft-light;opacity:.9}
 #map .band{filter:saturate(.9) contrast(1.05)}#map .terr{position:absolute;left:0;top:0;pointer-events:none;mix-blend-mode:soft-light}
 #map .node{border:0;box-shadow:0 0 0 3px #f3d27a,0 0 0 5px rgba(60,40,0,.55),0 5px 0 5px var(--sd),0 14px 18px rgba(0,0,0,.55),inset 0 -6px 10px rgba(0,0,0,.35),inset 0 4px 6px rgba(255,255,255,.35)}
@@ -375,18 +375,18 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 #map .mapTop .sec{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-weight:500}
 #mapBar{background:linear-gradient(180deg,rgba(8,14,28,.75),rgba(5,10,20,.96))!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 -1px 0 rgba(255,255,255,.08)}
 
-.ov .sk,.ov .ach,.ov .stat,.ov .mine{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.ov .sk,.ov .ach,.ov .stat{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
 .ov .sk.sel{box-shadow:inset 0 0 0 1.5px #ffd36b,0 0 18px rgba(255,211,107,.18)}
 #home .feat h2{filter:drop-shadow(0 2px 8px rgba(0,0,0,.7))}#home .feat p{text-shadow:0 1px 6px rgba(0,0,0,.8)}
 
-.ov:not(#map):not(#home):not(#menu){background:rgba(4,9,20,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ov:not(#map):not(#home):not(#menu):not(#splash){background:rgba(4,9,20,.86);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ov:not(#map):not(#home) .card{background:linear-gradient(180deg,rgba(16,24,42,.96),rgba(8,14,28,.97));box-shadow:0 0 0 1px rgba(255,255,255,.09),0 24px 60px rgba(0,0,0,.6);border-radius:24px}
 .ov:not(#map):not(#home):not(#menu) .card h1{background:linear-gradient(180deg,#fff,#d3deea);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
 .ov:not(#map):not(#home):not(#menu) .card h1 span{background:linear-gradient(180deg,#ffe29a,#e9a93a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ov:not(#map):not(#home):not(#menu) .card button:not(.sec):not(.mode):not(.rvb){background:linear-gradient(180deg,#ffd98a,#e7a63a);color:#2a1800;font-weight:600;letter-spacing:.02em;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(255,235,180,.55),inset 0 2px 0 rgba(255,255,255,.45),0 8px 22px rgba(231,166,58,.25)}
 .ov:not(#map):not(#home):not(#menu) .card button.sec{background:rgba(255,255,255,.06);color:rgba(255,255,255,.9);font-weight:500;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
 
-#home>.hbg,#menu>.hbg{display:none}
+
 #home,#menu{background:radial-gradient(80% 45% at 20% 8%,rgba(46,190,140,.22),transparent 70%),radial-gradient(70% 40% at 85% 18%,rgba(70,110,230,.22),transparent 70%),radial-gradient(120% 60% at 50% 0%,#0e2236 0%,#081322 60%,#050b15 100%)!important}
 #home::before,#menu::before{display:none;content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(1px 1px at 12% 14%,#fff8,transparent),radial-gradient(1px 1px at 32% 8%,#fff6,transparent),radial-gradient(1.4px 1.4px at 58% 18%,#fffa,transparent),radial-gradient(1px 1px at 76% 6%,#fff6,transparent),radial-gradient(1px 1px at 88% 26%,#fff7,transparent),radial-gradient(1.2px 1.2px at 6% 34%,#fff5,transparent),radial-gradient(1px 1px at 46% 30%,#fff5,transparent),radial-gradient(1px 1px at 68% 36%,#fff4,transparent)}
 .nbg{position:fixed!important;inset:0;z-index:0!important;pointer-events:none}.nbg .tw{animation:twk 3.5s ease-in-out infinite}.nbg .ff{animation:ffl 4s ease-in-out infinite}@keyframes twk{50%{opacity:.15}}@keyframes ffl{0%,100%{opacity:0}50%{opacity:.9}}.nbg svg{width:100%;height:100%;display:block}
@@ -547,6 +547,7 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 <div class="ov hide" id="over"><div class="card" id="overCard"></div></div>
 <div class="ov hide" id="shop">
   <div class="card">
+    <button class="xcl" data-act="closeShop" aria-label="Kapat"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <h1>Bloklar</h1>
     <div class="coins"><span class="coin"></span><b id="shopCoins">0</b> altın</div>
     <div class="pvhint">Patlama efektini görmek için bir bloğun resmine dokun</div>
@@ -556,6 +557,7 @@ summary{cursor:pointer;font-weight:600;opacity:.85;min-height:32px}
 </div>
 <div class="ov hide" id="achv">
   <div class="card">
+    <button class="xcl" data-act="closeAch" aria-label="Kapat"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <h1>Başarımlar</h1>
     <div class="lbl" id="achHead" style="margin-top:6px"></div>
     <div class="achs" id="achList"></div>
@@ -2418,7 +2420,6 @@ function realScene(P){
   for(let i=0;i<16;i++){o+=`<circle cx="${(R()*W).toFixed(0)}" cy="${(700+R()*140).toFixed(0)}" r="1.8" fill="#ffe9a0" filter="url(#${P}b3)" class="ff" style="animation-delay:${(R()*5).toFixed(1)}s;animation-duration:${(3+R()*3).toFixed(1)}s"/>`}
   return o+`</svg>`}
 
-document.querySelectorAll('.nbg').forEach((e,i)=>e.innerHTML=realScene('rs'+i));
 document.querySelectorAll('#home,#menu').forEach((el,i)=>{const d=document.createElement('div');d.className='hbg';d.innerHTML=homeScene('hs'+i);el.prepend(d)});
 function gameIcon(p){
   const C=[['#ff5d6c','#ffb3bb'],['#ffd93d','#fff2a8'],['#36c9f5','#b8f0ff'],['#4fd17a','#c4f7d3'],['#ffffff','#ffffff'],['#b46bff','#e5ccff'],['#ff9f3d','#ffd8ad'],['#5b7cff','#c4d0ff'],['#ff7ac8','#ffd0ec']];
