@@ -1120,7 +1120,7 @@ const pzK=n=>n<=3?3:n<=15?6:n<=40?9:12;
 function pzFits(occ,cs,r,c){return cs.every(([a,b])=>r+a<N&&c+b<N&&!occ[r+a][c+b])}
 function pzPlace(occ,cs,r,c){const o=occ.map(x=>x.slice());cs.forEach(([a,b])=>o[r+a][c+b]=1);let ln=0;const fr=[],fc=[];
   for(let i=0;i<N;i++){if(o[i].every(Boolean)){fr.push(i);ln++}if(o.every(x=>x[i])){fc.push(i);ln++}}
-  fr.forEach(i=>o[i].fill(0));fc.forEach(i=>o.forEach(x=>x[i]=0));return{o,ln}}
+  fr.forEach(i=>o[i].fill(0));fc.forEach(i=>o.forEach(x=>x[i]=0));return{o,ln,fr,fc}}
 function pzStart(lv){lv=lv||1;EZ.hu=0;const[bi,k]=PZL[(lv-1)%PZL.length],[h,ps]=PZD[bi].split(':'),cr=seeded('pzc'+lv);
   const rot=(y,x)=>{for(let i=0;i<k;i++)[y,x]=[x,N-1-y];return[y,x]};
   for(let i=0;i<64;i++)if(parseInt(h[i>>2],16)>>(3-(i&3))&1){const[y,x]=rot(i>>3,i&7);grid[y][x]={c:Math.floor(cr()*8),t:null}}
@@ -1154,7 +1154,8 @@ function clearHint(){document.querySelectorAll('.hdrag').forEach(e=>e.remove());
 function enHint(){const occ=grid.map(row=>row.map(v=>v?1:0));let best=null;
   tray.forEach((p,i)=>{if(!p)return;for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!pzFits(occ,p.cells,r,c))continue;const z=pzPlace(occ,p.cells,r,c);let emp=0,hol=0;
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(z.o[y][x])continue;emp++;let nb=0;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const yy=y+a,xx=x+b;if(yy<0||xx<0||yy>=N||xx>=N||z.o[yy][xx])nb++}if(nb>=3)hol++}
-    const sc=z.ln*100+emp*2-hol*6+p.cells.length;if(!best||sc>best.sc)best={p,i,r,c,sc}}});return best}
+    let pri=0;const seen=new Set(),hit=(y,x)=>{const k=y*N+x;if(seen.has(k))return;seen.add(k);const v=grid[y][x];if(!v||!v.t)return;if(v.t==='tb')pri+=1000+(10-(v.n||9))*150;else if(v.t==='rock')pri+=v.hp>1?60:90;else pri+=40};z.fr.forEach(y=>{for(let x=0;x<N;x++)hit(y,x)});z.fc.forEach(x=>{for(let y=0;y<N;y++)hit(y,x)});
+    const sc=pri+z.ln*100+emp*2-hol*6+p.cells.length;if(!best||sc>best.sc)best={p,i,r,c,sc}}});return best}
 function hintDrag(pick){document.querySelectorAll('.hdrag').forEach(e=>e.remove());const sl=document.querySelectorAll('#tray .slot')[pick.i],c0=cellEls[0];if(!sl||!c0)return;
   const cr=c0.getBoundingClientRect(),cs=cellEls[1].getBoundingClientRect().left-cr.left,sr=sl.getBoundingClientRect(),cells=pick.p.cells,mr=Math.max(...cells.map(x=>x[0]))+1,mc=Math.max(...cells.map(x=>x[1]))+1,col=COLORS[pick.p.color]||'#ffc23d';
   const g=document.createElement('div');g.className='hdrag';g.style.cssText=`position:fixed;left:0;top:0;width:${mc*cs}px;height:${mr*cs}px;z-index:80;pointer-events:none`;
