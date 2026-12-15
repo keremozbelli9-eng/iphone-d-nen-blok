@@ -1900,7 +1900,7 @@ function applySkin(k){
 }
 function renderShop(){
   $('shopCoins').textContent=data.coins;
-  $('skins').innerHTML=Object.keys(SKINS).map(k=>{
+  $('skins').innerHTML=Object.keys(SKINS).filter(k=>typeof skVis!=='function'||skVis(k)).map(k=>{
     const s=SKINS[k],own=data.owned.includes(k),sel=data.skin===k;
     let btn;
     if(sel)btn='<button disabled>Seçili</button>';
@@ -2399,7 +2399,7 @@ function ssPrem(t){return t===SSN?{sk:'zumrut'}:t%5===0?{c:300}:t%3===0?{h:3}:{c
 function rwTxt(r){return r.sk?'Zümrüt görünümü':r.h?`${r.h} ipucu`:`${r.c} altın`}
 function give(r){if(r.c)data.coins+=r.c;if(r.h)data.hints=(data.hints==null?3:data.hints)+r.h;if(r.sk)ownSk(r.sk)}
 function ssClaimable(){const S=ss(),t=ssTier();for(let i=1;i<=t;i++){if(!S.cf.includes(i))return true;if(S.prem&&!S.cp.includes(i))return true}return false}
-function starterOn(){return !data.iap.starter&&!data.vip&&Date.now()-data.inst<3*864e5}
+function starterOn(){return avail('starter')&&!data.iap.starter&&!data.vip&&Date.now()-data.inst<3*864e5}
 function vipGift(){if(!data.vip)return;const t=dayKey();if(data.vipDay!==t){data.vipDay=t;data.coins+=50;save();setTimeout(()=>mktToast('Reklamsız hediyesi','+50 ALTIN',1),2500)}}
 function keyOf(id){return Object.keys(IAPP).find(k=>IAPP[k]===id)}
 function iapGrant(k,tx){
@@ -2419,11 +2419,13 @@ function iapInit(){
   if(IAP.st||!isNat()||!window.CdvPurchase)return;const C=window.CdvPurchase,st=C.store;IAP.st=st;
   IAP.pf=window.Capacitor.getPlatform()==='ios'?C.Platform.APPLE_APPSTORE:C.Platform.GOOGLE_PLAY;
   st.register(Object.keys(IAPP).map(k=>({id:IAPP[k],type:NONC.includes(k)?C.ProductType.NON_CONSUMABLE:C.ProductType.CONSUMABLE,platform:IAP.pf})));
-  st.when().approved(t=>{try{t.products.forEach(p=>{const k=keyOf(p.id);if(k)iapGrant(k,t.transactionId)})}catch(e){console.log('iap grant',e)}t.finish()}).productUpdated(()=>{IAP.ok=true;mktRender()}).receiptUpdated(()=>syncEnt());
+  st.when().approved(t=>{try{t.products.forEach(p=>{const k=keyOf(p.id);if(k)iapGrant(k,t.transactionId)})}catch(e){console.log('iap grant',e)}t.finish()}).productUpdated(()=>{IAP.ok=true;mktRender();if(!$('shop').classList.contains('hide'))renderShop()}).receiptUpdated(()=>syncEnt());
   st.error(e=>console.log('iap',e&&e.message));
   st.initialize([IAP.pf]).then(()=>{IAP.ok=true;syncEnt();mktRender()}).catch(e=>console.log('iap init',e));
 }
 document.addEventListener('deviceready',iapInit);setTimeout(iapInit,2500);setTimeout(iapInit,8000);
+function avail(k){return !!price(k)}
+function skVis(k){const s=SKINS[k];if(!s||data.owned.includes(k))return true;if(s.iap)return avail(k);if(s.season)return avail('season')||(data.ss&&data.ss.prem);return true}
 function price(k){const p=IAP.st&&IAP.st.get(IAPP[k],IAP.pf);return p&&p.pricing?p.pricing.price:null}
 async function buy(k){
   if(!isNat()){mktMsg('Gerçek parayla alışveriş sadece uygulamada yapılır.');return}
@@ -2460,33 +2462,33 @@ function hintRow(){return`<div class="mit"><div class="mic h">${IC.hint}</div><d
 function mktRender(){
   const ov=$('mkt');if(!ov||ov.classList.contains('hide'))return;
   $('mktCoins').textContent=data.coins;ov.querySelectorAll('[data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===IAP.tab));
-  $('mktRest').classList.toggle('hide',!isNat());$('mktWeb').classList.toggle('hide',isNat());
+  $('mktRest').classList.toggle('hide',!IAP.ok);$('mktWeb').classList.add('hide');const skL=['kafkas','kristal','aurora','zumrut'].filter(skVis);ov.querySelector('[data-mt=skin]').classList.toggle('hide',!skL.length);if(IAP.tab==='skin'&&!skL.length)IAP.tab='feat';
   let h='';const T=IAP.tab;
   if(T==='feat'){
     if(starterOn()){const hl=Math.max(1,Math.ceil((3*864e5-(Date.now()-data.inst))/36e5));
       h+=`<div class="mit hot"><div class="mic s">${IC.gift}</div><div class="mtx"><b>Başlangıç Paketi</b><small>Reklamsız + 2000 altın + 10 ipucu + Kafkas görünümü</small><em>Tek seferlik fırsat · ${hl} saat kaldı</em></div>${pbtn('starter')}</div>`}
     h+=data.vip?`<div class="mit"><div class="mic v">${IC.ok}</div><div class="mtx"><b>Reklamsız Oyna</b><small>Aktif. Ödüller reklamsız, her gün 50 altın hediye.</small></div></div>`
-      :`<div class="mit"><div class="mic v">${IC.noad}</div><div class="mtx"><b>Reklamsız Oyna</b><small>Ödüller için reklam izleme, hemen al. Her gün 50 altın hediye.</small></div>${pbtn('noads')}</div>`;
-    h+=`<div class="mit"><div class="mic p">${IC.pass}</div><div class="mtx"><b>Sezon Kartı</b><small>Bu ayın altın ödülleri ve Zümrüt görünümü</small></div><button class="mb sec" data-mt="ss">Bak</button></div>`;
+      :!avail('noads')?'':`<div class="mit"><div class="mic v">${IC.noad}</div><div class="mtx"><b>Reklamsız Oyna</b><small>Ödüller için reklam izleme, hemen al. Her gün 50 altın hediye.</small></div>${pbtn('noads')}</div>`;
+    if(avail('season')||ss().prem)h+=`<div class="mit"><div class="mic p">${IC.pass}</div><div class="mtx"><b>Sezon Kartı</b><small>Bu ayın altın ödülleri ve Zümrüt görünümü</small></div><button class="mb sec" data-mt="ss">Bak</button></div>`;
     h+=hintRow();
   }else if(T==='gold'){
     const N={c1:'Avuç dolusu',c2:'Kese',c3:'Sandık',c4:'Hazine'},G={c3:'En popüler',c4:'En iyi değer'};
-    h+=['c1','c2','c3','c4'].map((k,i)=>`<div class="mit${G[k]?' hot':''}"><div class="mic c">${coinIc(i+1)}</div><div class="mtx"><b>${N[k]}</b><small>${COINP[k]} altın</small>${G[k]?`<em>${G[k]}</em>`:''}</div>${pbtn(k)}</div>`).join('');
+    h+=['c1','c2','c3','c4'].filter(avail).map((k,i)=>`<div class="mit${G[k]?' hot':''}"><div class="mic c">${coinIc(i+1)}</div><div class="mtx"><b>${N[k]}</b><small>${COINP[k]} altın</small>${G[k]?`<em>${G[k]}</em>`:''}</div>${pbtn(k)}</div>`).join('');
     h+=hintRow();
   }else if(T==='skin'){
-    h+='<div class="skins mks">'+['kafkas','kristal','aurora','zumrut'].map(k=>{const s=SKINS[k],own=data.owned.includes(k),sel=data.skin===k;
+    h+='<div class="skins mks">'+skL.map(k=>{const s=SKINS[k],own=data.owned.includes(k),sel=data.skin===k;
       const b=sel?'<button class="mb" disabled>Seçili</button>':own?`<button class="mb" data-mk="use" data-k="${k}">Kullan</button>`:k==='zumrut'?'<button class="mb sec" data-mt="ss">Sezon ödülü</button>':pbtn(k);
       return`<div class="sk${sel?' sel':''}"><div class="pv" data-skin="${k}" style="--bp:${s.board[0]}">${s.pal.slice(0,6).map((c,i)=>`<div class="pb" data-ci="${i}" style="--c:${c}"></div>`).join('')}</div><b>${s.n}</b>${b}</div>`}).join('')+'</div>';
   }else{
-    const S=ss(),t=ssTier(),d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,1)-d,dl=Math.max(1,Math.ceil(left/864e5));
-    h+=`<div class="ssh"><div><b>Sezon Kartı</b><small>${dl} gün kaldı</small></div>${S.prem?`<span class="ssp">${IC.ok} Aktif</span>`:pbtn('season')}</div>
+    const S=ss(),PP=S.prem||avail('season'),t=ssTier(),d=new Date(),left=new Date(d.getFullYear(),d.getMonth()+1,1)-d,dl=Math.max(1,Math.ceil(left/864e5));
+    h+=`<div class="ssh"><div><b>${PP?'Sezon Kartı':'Sezon'}</b><small>${dl} gün kaldı</small></div>${S.prem?`<span class="ssp">${IC.ok} Aktif</span>`:avail('season')?pbtn('season'):''}</div>
       <div class="ssb"><i style="width:${Math.min(100,S.xp/(SSX*SSN)*100)}%"></i></div>
       <div class="ssi"><span>Sezon seviyesi ${t} / ${SSN}</span><span>${S.xp%SSX} / ${SSX}</span></div>
       <p class="ssn">Satır patlat, bölüm ve yapboz geç, Sezon puanı topla. Her ay yeni sezon başlar.</p>
-      <div class="sst"><span></span><span>Ücretsiz</span><span>Sezon Kartı</span></div>`;
+      <div class="sst${PP?'':' one'}"><span></span><span>Ücretsiz</span>${PP?'<span>Sezon Kartı</span>':''}</div>`;
     for(let i=1;i<=SSN;i++){const ok=i<=t,f=ssFree(i),p=ssPrem(i),fc=S.cf.includes(i),pc=S.cp.includes(i);
       const cell=(r,got,can,pr)=>`<button class="ssc${got?' got':can?' can':''}${pr?' pr':''}" ${can&&!got?`data-mk="claim" data-t="${i}" data-p="${pr?1:0}"`:'disabled'}>${got?IC.ok:pr&&!S.prem?IC.lock:''}<span>${rwTxt(r)}</span></button>`;
-      h+=`<div class="ssr${ok?' ok':''}"><b>${i}</b>${cell(f,fc,ok,0)}${cell(p,pc,ok&&S.prem,1)}</div>`}
+      h+=`<div class="ssr${ok?' ok':''}${PP?'':' one'}"><b>${i}</b>${cell(f,fc,ok,0)}${PP?cell(p,pc,ok&&S.prem,1):''}</div>`}
   }
   $('mktBody').innerHTML=h;
 }
@@ -2671,7 +2673,7 @@ const ft=document.querySelector('#home .feat');if(ft){const h=document.createEle
 .ssb{height:10px;border-radius:6px;background:rgba(0,0,0,.35);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}.ssb i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7be3a0,#ffd36b)}
 .ssi{display:flex;justify-content:space-between;font-size:12.5px;color:rgba(255,255,255,.75)}
 .ssn{margin:0;font-size:12px;color:rgba(255,255,255,.6)}
-.sst,.ssr{display:grid;grid-template-columns:30px 1fr 1fr;gap:6px;align-items:center}.sst{font-size:12px;font-weight:700;color:rgba(255,255,255,.6);text-align:center}.sst span:last-child{color:#c58bff}
+.sst,.ssr{display:grid;grid-template-columns:30px 1fr 1fr;gap:6px;align-items:center}.sst{font-size:12px;font-weight:700;color:rgba(255,255,255,.6);text-align:center}.sst span:last-child{color:#c58bff}.sst.one,.ssr.one{grid-template-columns:30px 1fr}.sst.one span:last-child{color:inherit}
 .ssr>b{text-align:center;font-size:14px;color:rgba(255,255,255,.45)}.ssr.ok>b{color:#ffd36b}
 .ssc{margin:0!important;min-height:0;padding:8px 6px!important;font-size:12.5px!important;font-weight:600;border-radius:10px!important;background:rgba(255,255,255,.05)!important;color:rgba(255,255,255,.5)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important;display:flex;align-items:center;justify-content:center;gap:4px}
 .ssc.pr{background:rgba(197,139,255,.08)!important}
