@@ -23,7 +23,7 @@ body{background:radial-gradient(120% 70% at 50% 0%,var(--glow) 0%,var(--bg) 60%)
 <style>
 #app{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));gap:8px;max-width:480px;margin:0 auto}
 .row{width:min(92vw,420px);flex:none}
-.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;column-gap:8px}
 .lbl{font-size:13px;opacity:.65}
 #score{font-size:38px;font-weight:700;line-height:1;transition:transform .15s}
 #score.bump{transform:scale(1.15)}
@@ -1226,7 +1226,7 @@ function pzStart(lv){lv=lv||1;EZ.hu=0;const[bi,k]=PZL[(lv-1)%PZL.length],[h,ps]=
     const my=Math.min(...ab.map(v=>v[0])),mx=Math.min(...ab.map(v=>v[1]));return{cs:ab.map(([y,x])=>[y-my,x-mx]).sort((p,q)=>p[0]-q[0]||p[1]-q[1]),r:my,c:mx}});
   EZ.dyn=0;EZ.spx=0;until=Math.max(until,EZ.pz.length+1)}
 function pzDay(){const D=data.daily,t=dayKey();if(D.last!==t){D.streak=D.last===dayKey(-1)?D.streak+1:1;D.last=t;save()}}
-async function pzNext(){pzDay();ssXP(5);if((EZ.pn||1)%10===0)setTimeout(()=>showInter(),900);const n=EZ.pn||1;if(!EZ.hu){data.st.pzNoHint=(data.st.pzNoHint||0)+1}EZ.pn=n+1;data.pzAt=Math.max(data.pzAt||1,n+1);hold=null;save();
+async function pzNext(){pzDay();ssXP(5);adTick('p');const n=EZ.pn||1;if(!EZ.hu){data.st.pzNoHint=(data.st.pzNoHint||0)+1}EZ.pn=n+1;data.pzAt=Math.max(data.pzAt||1,n+1);hold=null;save();
   const bon=100+Math.min(n,100)*10;addScore(bon);floatText(`SEVİYE ${n} TAMAM!`,'#ffc23d',`+${bon} · sıradaki seviye`);sfx.level();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(grid[r][c]){const p=center(r*N+c);burst(p.x,p.y,colorOf(grid[r][c]),4,5)}
   grid=Array.from({length:N},()=>Array(N).fill(null));render();await sleep(700);
@@ -1386,8 +1386,9 @@ function updateTop(){
   else if(mode==='daily'){$('lvl').innerHTML=`Seviye <b>${EZ.pn||1}</b>`;$('bestLbl').textContent='En iyi';$('best').textContent=curBest()}
   else{$('lvl').innerHTML=`Seviye <b>${level}</b>`;$('bestLbl').textContent='En iyi';$('best').textContent=curBest()}
 }
+function scFit(){const e=$('score'),L=String(score).length;e.style.fontSize=L<=4?'':L===5?'28px':L===6?'24px':'20px'}
 function addScore(add){
-  if(!add)return;score+=add;const s=$('score');s.textContent=score;s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),150);
+  if(!add)return;score+=add;const s=$('score');s.textContent=score;scFit();s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),150);
   if(mode==='adv'){updateMs();return}
   if(mode==='endless'&&score>best){best=score;save()}
   if(mode==='timed'&&score>data.bestT){data.bestT=score;save()}
@@ -1734,7 +1735,7 @@ function newGame(){gen++;busy=false;
   tray=newTray();
   if(freshStart){freshStart=false;snapClear()}
   const resumed=snapLoad();if(!resumed||startBest==null)startBest=curBest();
-  $('score').textContent=score;$('pw').classList.remove('stuck');
+  $('score').textContent=score;scFit();$('pw').classList.remove('stuck');
   updateTop();updateEv();updateCombo();updateMs();updatePw();updTm();updRot();render();renderTray();
   if(mode==='endless'&&!data.tut&&!resumed)tutStart();else{tut=0;$('coach').classList.add('hide')}
   if(resumed)lvBanner('KALDIĞIN YERDEN DEVAM','Oyunun kaydedilmişti. Baştan başlamak istersen sol üstteki menüden Yeniden başla.',3200);
@@ -1772,6 +1773,7 @@ function showInter(cb){cb=cb||(()=>{});const A=admob();if(!A||data.vip||!itId())
       if(!ADM.itR)await A.prepareInterstitial({adId:itId(),isTesting:!!window.ADMOB_TEST});await A.showInterstitial()}catch(e){console.log('it',e);end()}
     setTimeout(end,60000)})}
 setTimeout(()=>admInit().then(itLoad),4000);
+function adTick(k){const K='adN'+k;data[K]=(data[K]||0)+1;save();if(data[K]%10===0)setTimeout(()=>showInter(),1200)}
 function doRevive(){hideAll();showRewardedAd(()=>{
   const cnt=a=>a.filter(Boolean).length,rows=[...Array(N).keys()].sort((a,b)=>cnt(grid[b])-cnt(grid[a])).slice(0,2),cols=[...Array(N).keys()].sort((a,b)=>cnt(grid.map(r=>r[b]))-cnt(grid.map(r=>r[a]))).slice(0,2);
   rows.forEach(r=>{for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t!=='wall')grid[r][c]=null});cols.forEach(c=>{for(let r=0;r<N;r++)if(grid[r][c]&&grid[r][c].t!=='wall')grid[r][c]=null});
@@ -1791,7 +1793,7 @@ function endGame(reason){
     <button data-act="again">Tekrar oyna</button><button class="sec" data-act="menu">Menü</button><button class="sec" data-act="shop">Bloklar</button>`),700);
 }
 function advWin(){
-  snapClear();ssXP(15);over=true;tmOn=false;
+  snapClear();ssXP(15);adTick('a');over=true;tmOn=false;
   const[p3,p2]=par(spec),st=advMoves<=p3?3:advMoves<=p2?2:1,prev=data.lv.s[cur]||0;
   let coins=Math.max(0,st-prev)*8;if(!prev&&spec.boss)coins+=50;
   data.lv.s[cur]=Math.max(prev,st);data.lv.u=Math.max(data.lv.u,Math.min(LEVELS.length,cur+2));data.coins+=coins;save();checkAch();
@@ -2312,7 +2314,7 @@ function fly2d(t,fn,done){
 
 let trBusy=false;
 function trans(k,fn){
-  if(trBusy)return;if(k==='adv'&&!trans.ad&&!trans.skip){const rg=Math.floor(Math.min(data.lv.u-1,99)/10),fr=data.flyR!=null?data.flyR:data.flyU!=null?Math.floor(Math.min(data.flyU-1,99)/10):null;if(fr!=null&&rg>fr&&rg>0&&admob()&&!data.vip){trans.ad=1;showInter(()=>{trans.ad=0;trans.skip=1;trans(k,fn)});return}}trans.skip=0;if(k==='adv'){const rg=Math.floor(Math.min(data.lv.u-1,99)/10);if(data.flyU!=null&&data.flyR==null)data.flyR=Math.floor(Math.min(data.flyU-1,99)/10);if(data.flyR!=null&&data.flyR>=rg){fn();return}data.flyR=rg;save()}if(matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
+  if(trBusy)return;if(k==='adv'){const rg=Math.floor(Math.min(data.lv.u-1,99)/10);if(data.flyU!=null&&data.flyR==null)data.flyR=Math.floor(Math.min(data.flyU-1,99)/10);if(data.flyR!=null&&data.flyR>=rg){fn();return}data.flyR=rg;save()}if(matchMedia('(prefers-reduced-motion: reduce)').matches){fn();return}
   trBusy=true;const t=document.createElement('div');t.id='trans';
   const sky='<defs><linearGradient id="trsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06203a"/><stop offset=".6" stop-color="#2f8a6a"/><stop offset="1" stop-color="#bfeacc"/></linearGradient></defs>';
   const mtn=fl=>`<svg viewBox="0 0 250 800" preserveAspectRatio="none">${sky}<g${fl?' transform="translate(250 0) scale(-1 1)"':''}><rect width="250" height="800" fill="url(#trsk)"/><path d="M0 800V150L55 300 115 70 175 320 215 230 250 360V800Z" fill="#5e8f9e"/><path d="M115 70L90 150 104 140 115 156 128 138 142 150ZM55 300l-14 40 9-5 5 8 7-7 9 4z" fill="#f2fff6"/><path d="M0 800V430L70 330 140 470 200 400 250 450V800Z" fill="#2f6e5c"/><path d="M0 800V560L60 520 130 590 250 540V800Z" fill="#123f27"/>${[30,90,150,210].map((x,i)=>`<path transform="translate(${x} ${600+i%2*30})" d="M0-40L14-12H-14ZM0-28L17 2H-17Z" fill="#0a2e1c"/>`).join('')}</g></svg>`;
