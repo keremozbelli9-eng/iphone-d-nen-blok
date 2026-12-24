@@ -146,6 +146,7 @@ body .b.wall{background:repeating-linear-gradient(45deg,#2c2366 0 4px,#1a1442 4p
 @keyframes pop{0%{transform:none}38%{transform:translateY(-12%) scale(1.15);filter:brightness(1.8)}100%{transform:translateY(-12%) scale(.05);opacity:0;filter:brightness(2.6)}}
 .b.land{animation:land .3s cubic-bezier(.3,1.6,.5,1) both}[data-skin] .b.rk,.b.rk{background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))!important}.b.rk::before,.b.rk::after{display:none!important}.b.rk .ic.full{inset:-9%}.b.rk.pop::after{display:block!important}
 .b.aim{animation:aim .52s ease-in-out both;z-index:2}@keyframes aim{0%,100%{filter:brightness(1);box-shadow:0 0 0 0 transparent}25%,75%{filter:brightness(1.6);box-shadow:0 0 0 2px #fff,0 0 14px 3px #fff8}50%{filter:brightness(1.15);box-shadow:0 0 0 2px #fff8}}.b.tgo{animation:tgo .52s ease-in-out both;z-index:3}@keyframes tgo{0%{transform:scale(1)}30%{transform:scale(1.3);filter:brightness(1.8)}60%{transform:scale(1.1)}100%{transform:scale(1.25);filter:brightness(2.2)}}.b.slw.pop{animation-duration:.42s}
+#map.under #mapScroll{visibility:hidden}#map.under *{animation-play-state:paused!important}
 @keyframes land{0%{transform:scale(.78);filter:brightness(1.7)}55%{transform:scale(1.07)}100%{transform:scale(1);filter:none}}
 .cglow{position:absolute;inset:-4px;border-radius:20px;pointer-events:none;z-index:3;box-shadow:0 0 0 3px var(--gc),0 0 28px 6px var(--gc),inset 0 0 36px 4px var(--gc);opacity:0;animation:cgl .75s ease-out}@keyframes cgl{15%{opacity:.9}100%{opacity:0}}
 .float.big{background:linear-gradient(180deg,#fffbe6 0%,#ffe27a 38%,#ffb21f 62%,#ff7a1a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 0 rgba(70,30,0,.75)) drop-shadow(0 0 10px rgba(255,190,60,.55));font-size:clamp(26px,8.5vw,38px);letter-spacing:.5px}.float.big small{color:#fff;-webkit-text-fill-color:#fff}
@@ -919,8 +920,9 @@ const LORE=[
  ['Ajveypşaa\'nın ormanı','Av ve orman tanrısı Ajveypşaa, ceviz ve çam ağaçları arasında hayvanları korur. Parça, ayının ininin derinlerinde.','Yerçekimi açıkken bloklar aşağı düşer. Alt satırları doldurup düşüşle zincir kur.'],
  ['Kartalların zirvesi','Kafkas kartalları zirvenin çevresinde süzülür. Tılsımın son parçası buzlu tepede, yalnızca gerçek ustayı bekler.','Her şey bir arada. Tut kutusunu ve döndürme haklarını zor anlar için sakla.']
 ];
+setTimeout(()=>{const io=document.getElementById('intro'),mp=document.getElementById('map');if(io&&mp)new MutationObserver(()=>{const on=!io.classList.contains('hide')&&!mp.classList.contains('hide');mp.classList.toggle('under',on);if(on)mp.querySelectorAll('#mapIn svg').forEach(v=>{try{v.pauseAnimations()}catch(e){}});else mp.querySelectorAll('#mapIn .band').forEach(b=>{if(b._on!==false)b.querySelectorAll('svg').forEach(v=>{try{v.unpauseAnimations()}catch(e){}})})}).observe(io,{attributes:true,attributeFilter:['class']})},0);
 function openLore(ci,then){
-  const L=LORE[ci];
+  const L=LORE[ci];if(!L||!CHAPTERS[ci])return;
   $('introCard').innerHTML=`<div class="lbl">${ci+1}. Bölge · ${CHAPTERS[ci][0]} · Efsane</div><h1>${L[0]}</h1><svg class="lcr" viewBox="-40 -40 80 80"><g class="${ci===9?'fly':ci===6?'jump':'bob'}">${CR[ci]}</g></svg><div class="scroll"><p>${L[1]}</p></div><div class="info"><b>Nasıl oynanır:</b> ${L[2]}</div>${then!=null?`<button data-act="loreGo" data-i="${then}">Bölüme geç</button>`:'<button data-act="loreClose">Kapat</button>'}`;
   $('intro').classList.remove('hide');
 }
