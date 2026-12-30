@@ -1489,7 +1489,7 @@ function iconHTML(v){
   if(v.t==='tb')return`<div class="tn">${v.n}</div>`;
   return'';
 }
-const EBG=Array.from({length:15},(_,i)=>`url(arayuz-1/bolge${i}.webp) 50% 40%/cover #0d0a08`);let ebCur=-1,ebL=0;function setEbg(i){if(i===ebCur)return;ebCur=i;if(i<0){$('ebg0').classList.remove('on');$('ebg1').classList.remove('on');return}ebL^=1;const a=$('ebg'+ebL),b=$('ebg'+(ebL^1));a.style.background=EBG[i];a.classList.add('on');b.classList.remove('on')}
+const EBG=Array.from({length:15},(_,i)=>`url(arayuz-1/fon${i}.webp) 50% 40%/cover #0d0a08`);let ebCur=-1,ebL=0;function setEbg(i){if(i===ebCur)return;ebCur=i;if(i<0){$('ebg0').classList.remove('on');$('ebg1').classList.remove('on');return}ebL^=1;const a=$('ebg'+ebL),b=$('ebg'+(ebL^1));a.style.background=EBG[i];a.classList.add('on');b.classList.remove('on')}
 function render(falls){{const eb=!window.__acik?-1:mode==='endless'?(level-1)%15:mode==='adv'?Math.floor(cur/10):mode==='daily'?10+Math.floor((data.pzAt||0)/10)%5:-1;setEbg(eb);const bv=mode==='adv'?String(Math.floor(cur/10)):mode==='endless'&&(level-1)%15<10?String((level-1)%15):'',ap=$('app');if(ap.dataset.bio!==bv)ap.dataset.bio=bv}
   const P=pitch(),anim=[];boardEl.style.setProperty('--p',P+'px');
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){
