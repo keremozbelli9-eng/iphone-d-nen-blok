@@ -184,7 +184,7 @@ body .b.wall{background:repeating-linear-gradient(45deg,#2c2366 0 4px,#1a1442 4p
 .pu{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--panel);color:#fff;font-size:14px;font-weight:600;padding:6px 8px;margin:0;min-height:44px;border-radius:12px;box-shadow:none;position:relative}
 .pu svg{width:18px;height:18px;flex:none}
 .pu b{background:var(--acc);color:#1d1546;border-radius:999px;min-width:20px;padding:0 6px;font-size:13px}
-.pu.off{opacity:.38}
+.pu.off{opacity:.38}.pu.adpu b{background:#ffc23d!important;color:#3a2600!important}
 .pu.act{background:var(--acc);color:#1d1546}.pu.act b{background:#1d1546;color:#fff}
 .pw.stuck .pu:not(.off){animation:pulse .8s ease-in-out infinite}
 .hide{display:none!important}
@@ -1487,7 +1487,7 @@ function updateMs(){
   $('msTxt').textContent=`Sonraki ödül ${m[0]} puanda: ${msLabel(m)}`;
 }
 function updatePw(){
-  document.querySelectorAll('.pu[data-p]').forEach(b=>{const t=b.dataset.p;b.querySelector('b').textContent=pu[t];b.classList.toggle('off',!pu[t]);b.classList.toggle('act',t==='hammer'&&hammerMode)});
+  document.querySelectorAll('.pu[data-p]').forEach(b=>{const t=b.dataset.p;const ad=!pu[t]&&(t==='refresh'||t==='hammer');b.querySelector('b').textContent=ad?'▶':pu[t];b.classList.toggle('off',!pu[t]&&!ad);b.classList.toggle('adpu',ad);b.classList.toggle('act',t==='hammer'&&hammerMode)});
   boardEl.classList.toggle('hammer',hammerMode);
 }
 function updateEv(){
@@ -1578,7 +1578,9 @@ const slotEl=i=>i==='h'?$('hold'):slots[i];
 
 /* ---------- güçlendirmeler ---------- */
 function usePw(t){
-  if(busy||over||paused||!pu[t])return;initAudio();
+  if(busy||over||paused)return;
+  if(!pu[t]){if(t==='refresh'||t==='hammer'){initAudio();showRewardedAd(()=>{pu[t]=1;updatePw();floatText(t==='refresh'?'YENİLE':'ÇEKİÇ','#ffc23d','+1')})}return}
+  initAudio();
   if(t==='hammer'){hammerMode=!hammerMode;updatePw();if(hammerMode)floatText('Tahtaya dokun','#fff','dokunduğun yerde 6 blok (3x2) kırılır');return}
   pu[t]--;
   if(t==='refresh'){tray=newTray();renderTray();sfx.whoosh();floatText('YENİLENDİ!','#36c9f5')}
@@ -1843,7 +1845,7 @@ function showInter(cb){cb=cb||(()=>{});const A=admob();if(!A||data.vip||!itId())
       if(!ADM.itR)await A.prepareInterstitial({adId:itId(),isTesting:!!window.ADMOB_TEST,npa:admNpa()});await A.showInterstitial()}catch(e){console.log('it',e);end()}
     setTimeout(end,60000)})}
 setTimeout(()=>admInit().then(itLoad),4000);
-function adTick(k){const K='adN'+k;data[K]=(data[K]||0)+1;save();if(data[K]%10===0)setTimeout(()=>showInter(),1200)}
+function adTick(k){const K='adN'+k;data[K]=(data[K]||0)+1;save();if(data[K]%(k==='p'?5:10)===0)setTimeout(()=>showInter(),1200)}
 function doRevive(){hideAll();showRewardedAd(()=>{
   const cnt=a=>a.filter(Boolean).length,rows=[...Array(N).keys()].sort((a,b)=>cnt(grid[b])-cnt(grid[a])).slice(0,2),cols=[...Array(N).keys()].sort((a,b)=>cnt(grid.map(r=>r[b]))-cnt(grid.map(r=>r[a]))).slice(0,2);
   rows.forEach(r=>{for(let c=0;c<N;c++)if(grid[r][c]&&grid[r][c].t!=='wall')grid[r][c]=null});cols.forEach(c=>{for(let r=0;r<N;r++)if(grid[r][c]&&grid[r][c].t!=='wall')grid[r][c]=null});
